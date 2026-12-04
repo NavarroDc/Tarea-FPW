@@ -12,10 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Biblioteca.Models\Biblioteca.Models.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Services\" />
+    <ProjectReference Include="..\Biblioteca.Services\Biblioteca.Services.csproj" />
   </ItemGroup>
 
 </Project>

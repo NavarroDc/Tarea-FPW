@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="Biblioteca.Models/Biblioteca.Models.csproj" Id="20243e13-69d0-4e8a-8542-56baa1f7b104" />
+  <Project Path="Biblioteca.Services/Biblioteca.Services.csproj" Id="92da2b38-a13c-464b-b253-07240fd020c6" />
   <Project Path="BibliotecaAPI/BibliotecaAPI.csproj" />
 </Solution>
