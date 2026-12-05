@@ -48,7 +48,7 @@ namespace Biblioteca.Services
         }
 
         //1. LISTAR
-        public IEnumerable<Categoria> ObtenerCategorias()
+        public IEnumerable<Categoria> ObtenerCategoria()
         {
             return _categorias;
         }
@@ -94,13 +94,49 @@ namespace Biblioteca.Services
             }
 
             //Validar que el ISBN sea único en toda la biblioteca
-            if (_categorias.Any(c => c.Libros.Any(l = libro.ISBN == libro.ISBN)))
+            if (_categorias.Any(c => c.Libros.Any(l => l.ISBN == libro.ISBN)))
             {
                 mensajeError = $"Ya existe un libro registrado con el ISBN {libro.ISBN}";
                 return false;
             }
             categoria.Libros.Add(libro);
             return true;
+        }
+
+        //4. ACTUALIZAR
+        public bool ActualizarLibro(string isbn, Libro libroActualizado, out string mensajeError)
+        {
+            mensajeError = string.Empty;
+
+            var libroExistente = ObtenerLibroPorIsbn(isbn, out _);
+            if(libroExistente == null)
+            {
+                mensajeError = $"No se encontró ningún libro con el ISBN {isbn}...";
+                return false;
+            }
+
+            //Se actualizan los datos
+            libroExistente.Titulo = libroActualizado.Titulo;
+            libroExistente.Autor = libroActualizado.Autor;
+            libroExistente.Formato = libroActualizado.Formato;
+            libroExistente.CantidadPaginas = libroActualizado.CantidadPaginas;
+
+            return true;
+        }
+
+        //5. ELIMINAR
+        public bool EliminarLibro(string isbn)
+        {
+            foreach(var cat in _categorias)
+            {
+                var libro = cat.Libros.FirstOrDefault(l => l.ISBN == isbn);
+                if(libro != null)
+                {
+                    cat.Libros.Remove(libro);
+                    return true;
+                }
+            }
+            return false;
         }
     }
 }
