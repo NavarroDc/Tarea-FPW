@@ -46,5 +46,22 @@ namespace Biblioteca.Services
                 }
             };
         }
+
+        //1. LISTAR
+        public IEnumerable<Categoria> ObtenerCategorias()
+        {
+            return _categorias;
+        }
+
+        public Categoria? ObtenerCategoriaPorId(int categoriaId)
+        {
+            return _categorias.FirstOrDefault(c => c.Id == categoriaId);
+        }
+
+        public IEnumerable<Libro>? ObtenerLibrosPorCategoria(int categoriaId)
+        {
+            var categoria = ObtenerCategoriaPorId(categoriaId);
+            return categoria?.Libros;
+        }
     }
 }
