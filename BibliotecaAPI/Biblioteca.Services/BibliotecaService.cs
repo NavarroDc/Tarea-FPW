@@ -63,5 +63,21 @@ namespace Biblioteca.Services
             var categoria = ObtenerCategoriaPorId(categoriaId);
             return categoria?.Libros;
         }
+
+        //2. CONSULTAR
+        public Libro? ObtenerLibroPorIsbn(string isbn, out string? nombreCategoria)
+        {
+            foreach(var cat in _categorias)
+            {
+                var libro = cat.Libros.FirstOrDefault(l => l.ISBN == isbn);
+                if(libro == null)
+                {
+                    nombreCategoria = cat.Nombre;
+                    return libro;
+                }
+            }
+            nombreCategoria = null;
+            return null;
+        }
     }
 }
