@@ -79,5 +79,28 @@ namespace Biblioteca.Services
             nombreCategoria = null;
             return null;
         }
+
+        //3. AGREGAR
+        public bool AgregarLibro(int categoriaId, Libro libro, out string mensajeError)
+        {
+            mensajeError = string.Empty;
+
+            //Validar si la categoría existe
+            var categoria = ObtenerCategoriaPorId(categoriaId);
+            if (categoria == null)
+            {
+                mensajeError = $"La categoría con ID {categoriaId} no existe...";
+                return false;
+            }
+
+            //Validar que el ISBN sea único en toda la biblioteca
+            if (_categorias.Any(c => c.Libros.Any(l = libro.ISBN == libro.ISBN)))
+            {
+                mensajeError = $"Ya existe un libro registrado con el ISBN {libro.ISBN}";
+                return false;
+            }
+            categoria.Libros.Add(libro);
+            return true;
+        }
     }
 }
