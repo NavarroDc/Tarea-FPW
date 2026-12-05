@@ -11,7 +11,40 @@ namespace Biblioteca.Services
 
         public BibliotecaService()
         {
-
+            _categorias = new List<Categoria>
+            {
+                new Categoria
+                {
+                    Id = 1,
+                    Nombre = "Literatura y ficción",
+                    Descripcion = "Novelas, cuentos y poesía",
+                    Libros = new List<Libro>
+                    {
+                        new Libro{Titulo = "Libro de Prueba 1", Autor = "Autor Uno", ISBN = "1111111111", Formato = FormatoLibro.Impreso, CantidadPaginas = 200},
+                        new Libro{Titulo = "Libro de Prueba 2", Autor = "Autor Dos", ISBN = "2222222222", Formato = FormatoLibro.Digital, CantidadPaginas = 150}
+                    }
+                },
+                new Categoria
+                {
+                    Id = 2,
+                    Nombre = "Ciencia y tecnología",
+                    Descripcion = "Programación, redes y bases de datos",
+                    Libros = new List<Libro>
+                    {
+                        new Libro {Titulo = "Programación C#", Autor = "Autor Tres", ISBN = "3333333333", Formato = FormatoLibro.Impreso, CantidadPaginas = 400}
+                    }
+                },
+                new Categoria
+                {
+                    Id = 3,
+                    Nombre = "Historia y sociedad",
+                    Descripcion = "Historia, biografías y ciencias sociales",
+                    Libros = new List<Libro>
+                    {
+                        new Libro{Titulo = "Historia de Costa Rica", Autor = "Autor Cuatro", ISBN = "4444444444", Formato = FormatoLibro.Digital, CantidadPaginas = 300}
+                    }
+                }
+            };
         }
     }
 }
