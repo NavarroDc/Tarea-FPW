@@ -70,7 +70,7 @@ namespace Biblioteca.Services
             foreach(var cat in _categorias)
             {
                 var libro = cat.Libros.FirstOrDefault(l => l.ISBN == isbn);
-                if(libro == null)
+                if(libro != null)
                 {
                     nombreCategoria = cat.Nombre;
                     return libro;
