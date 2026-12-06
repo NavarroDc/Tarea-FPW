@@ -10,7 +10,6 @@ builder.Services.AddControllers()
         options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
     });
 
-// Registrar el servicio Singleton (manteniendo datos en memoria)
 builder.Services.AddSingleton<IBibliotecaService, BibliotecaService>();
 
 // Configuración de OpenAPI y Swagger
@@ -19,7 +18,7 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-// Habilitar Swagger UI en entorno de desarrollo
+// Habilitar Swagger UI 
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
